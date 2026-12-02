@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEDANG GO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4ed;font-family:Arial,sans-serif;color:#173c30}
+header{background:#176b50;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;font-size:12px}
+main{padding:18px;max-width:480px;margin:auto}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#104b38,#329269);color:white;padding:25px;border-radius:20px}
+.hero h2{font-size:27px}
+.card{background:white;padding:16px;border-radius:16px;margin:12px 0}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px;background:#176b50;color:white;font-weight:bold}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.menu button{background:white;color:#176b50;text-align:left;padding:18px;line-height:1.7;border:1px solid #e1ebe2}
+input,select{width:100%;padding:12px;border:1px solid #d4e2d5;border-radius:10px;margin:7px 0 14px;background:#fbfdfb}
+label{font-size:13px;font-weight:bold}
+.full{width:100%;margin-top:10px}
+.stop{padding:13px;border-left:3px solid #62a77d;margin-left:10px}
+.qr{font-size:65px;letter-spacing:3px;text-align:center;padding:20px}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #ddd}
+nav button{background:transparent;color:#176b50;padding:7px;font-size:11px}
+footer{text-align:center;padding:20px 10px 90px;font-size:11px;color:#718579}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚊 TANGKAK GO</h1>
+<p>TANGKAK • JOHOR | Sustainable Tourism Transit</p>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<div class="hero">
+<p>WELCOME TO TANGKAK</p>
+<h2>Explore More.<br>Travel Greener. 🌿</h2>
+<p>Your journey around Tangkak starts here.</p>
+<button onclick="show('parking')">Book Your Ride →</button>
+</div>
+
+<h3>Plan Your Journey</h3>
+<div class="menu">
+<button onclick="show('route')">🗺️<br>Tram Route</button>
+<button onclick="show('parking')">🅿️<br>Park & Ride</button>
+<button onclick="show('ticket')">🎟️<br>Book Tickets</button>
+<button onclick="show('qr')">📱<br>My QR Ticket</button>
+</div>
+
+<h3>Discover Tangkak</h3>
+<div class="card">⛰️ <b>Gunung Ledang</b><p>Nature and adventure tourism.</p></div>
+<div class="card">🛍️ <b>Tangkak Textile Town</b><p>Explore local textile shops.</p></div>
+</section>
+
+<section id="route" class="page">
+<h2>🗺️ Proposed Tram Route</h2>
+<p>Explore selected tourism destinations in Tangkak.</p>
+<div class="card">
+<div class="stop">🅿️ <b>Tangkak Town Park & Ride Hub</b></div>
+<div class="stop">📍 Dataran Tangkak</div>
+<div class="stop">📍 Tangkak Textile Town</div>
+<div class="stop">📍 Pekan Sagil</div>
+<div class="stop">⛰️ Gunung Ledang Visitor Area</div>
+<p>↩️ Return to Tangkak Town Hub</p>
+</div>
+<p><small>*Proposed route. Subject to feasibility study.</small></p>
+<button class="full" onclick="show('ticket')">Book Tram Ticket</button>
+</section>
+
+<section id="parking" class="page">
+<h2>🅿️ Park & Ride Booking</h2>
+<div class="card">
+<label>Parking Date</label>
+<input type="date" id="pdate">
+<label>Parking Duration</label>
+<select id="duration">
+<option>2 Hours</option><option>4 Hours</option>
+<option>6 Hours</option><option>8 Hours</option>
+</select>
+<label>Vehicle Type</label>
+<select id="vehicle">
+<option>Car</option><option>Motorcycle</option><option>Van</option>
+</select>
+<button class="full" onclick="park()">Confirm Parking</button>
+<p id="parkresult"></p>
+</div>
+</section>
+
+<section id="ticket" class="page">
+<h2>🎟️ Book Your Tram Ticket</h2>
+<div class="card">
+<label>Starting Point</label>
+<select><option>Tangkak Town Hub</option></select>
+<label>Destination</label>
+<select id="destination">
+<option>Gunung Ledang Visitor Area</option>
+<option>Dataran Tangkak</option>
+<option>Tangkak Textile Town</option>
+<option>Pekan Sagil</option>
+</select>
+<label>Travel Date</label>
+<input type="date" id="tdate">
+<label>Passengers</label>
+<select id="pax">
+<option value="1">1 Passenger</option>
+<option value="2">2 Passengers</option>
+<option value="3">3 Passengers</option>
+<option value="4">4 Passengers</option>
+<option value="5">5 Passengers</option>
+</select>
+<p>Sample fare: RM5 per passenger</p>
+<button class="full" onclick="book()">Generate QR Ticket</button>
+</div>
+</section>
+
+<section id="qr" class="page">
+<h2>📱 My QR Ticket</h2>
+<div class="card">
+<h3 style="text-align:center">LEDANG GO TRAM PASS</h3>
+<div class="qr">▦ ▣ ▦<br>▣ ▦ ▣<br>▦ ▣ ▦</div>
+<p id="ticketinfo" style="text-align:center">No booking yet. Please book a ticket first.</p>
+<p style="text-align:center"><small>DEMO QR - NOT VALID FOR REAL TRAVEL</small></p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button onclick="show('home')">⌂<br>Home</button>
+<button onclick="show('route')">⌖<br>Route</button>
+<button onclick="show('parking')">▣<br>Parking</button>
+<button onclick="show('ticket')">🎟️<br>Tickets</button>
+<button onclick="show('qr')">▦<br>My QR</button>
+</nav>
+
+<footer>LEDANG GO | Park Smart. Ride Green. Explore Ledang.<br>Student project prototype</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function park(){
+let date=document.getElementById('pdate').value;
+if(!date){alert('Please select parking date');return;}
+document.getElementById('parkresult').innerHTML=
+'✅ Parking request saved!<br>Date: '+date+
+'<br>Duration: '+document.getElementById('duration').value+
+'<br>Vehicle: '+document.getElementById('vehicle').value+
+'<br><small>Demo only. No real parking reserved.</small>';
+}
+function book(){
+let date=document.getElementById('tdate').value;
+if(!date){alert('Please select travel date');return;}
+let destination=document.getElementById('destination').value;
+let pax=document.getElementById('pax').value;
+let total=Number(pax)*5;
+document.getElementById('ticketinfo').innerHTML=
+'Destination: <b>'+destination+'</b><br>'+
+'Date: '+date+'<br>Passengers: '+pax+
+'<br>Total Fare: RM '+total.toFixed(2)+
+'<br>Booking ID: LG-'+Math.floor(Math.random()*90000+10000);
+show('qr');
+}
+</script>
+
+</body>
+</html>
