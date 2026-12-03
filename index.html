@@ -4,182 +4,577 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAGIL TRAIL CONNECTOR</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef4ed;font-family:Arial,sans-serif;color:#173c30}
-header{background:#176b50;color:white;padding:22px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:25px}
-header p{margin:5px 0 0;font-size:12px}
-main{
-  padding:0;
-  max-width:80%
-  margin:auto;
+* {
+  box-sizing: border-box;
 }
-.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#104b38,#329269);color:white;padding:25px;border-radius:20px}
-.hero h2{font-size:27px}
-.card{background:white;padding:16px;border-radius:16px;margin:12px 0}
-button{cursor:pointer;border:0;border-radius:12px;padding:13px;background:#176b50;color:white;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.menu button{background:white;color:#176b50;text-align:left;padding:18px;line-height:1.7;border:1px solid #e1ebe2}
-input,select{width:100%;padding:12px;border:1px solid #d4e2d5;border-radius:10px;margin:7px 0 14px;background:#fbfdfb}
-label{font-size:13px;font-weight:bold}
-.full{width:100%;margin-top:10px}
-.stop{padding:13px;border-left:3px solid #62a77d;margin-left:10px}
-.qr{font-size:65px;letter-spacing:3px;text-align:center;padding:20px}
-nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #ddd}
-nav button{background:transparent;color:#176b50;padding:7px;font-size:11px}
-footer{text-align:center;padding:20px 10px 90px;font-size:11px;color:#718579}
+
+body {
+  margin: 0;
+  background: #eef4ed;
+  font-family: Arial, sans-serif;
+  color: #173c30;
+}
+
+header {
+  background: #176b50;
+  color: white;
+  padding: 20px;
+  border-radius: 0 0 22px 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+header p {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+main {
+  padding: 18px 15px 100px;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
 .hero {
   position: relative;
-  background: linear-gradient(
-    to top,
-    rgba(10,45,30,0.85),
-    rgba(10,45,30,0.05)
-  ), url('tangkak.jpg') center/cover no-repeat;
+  background:
+    linear-gradient(
+      to top,
+      rgba(10,45,30,0.9),
+      rgba(10,45,30,0.1)
+    ),
+    url('tangkak.jpg') center/cover no-repeat;
   color: white;
-  padding: 60px;
-  border-radius: 60px;
-  min-height: 500px;
+  padding: 35px;
+  border-radius: 22px;
+  min-height: 430px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
 }
+
+.hero h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.hero p {
+  line-height: 1.5;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  margin: 14px 0;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  background: #176b50;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #12543e;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.menu button {
+  background: white;
+  color: #176b50;
+  text-align: left;
+  padding: 18px;
+  line-height: 1.7;
+  border: 1px solid #e1ebe2;
+}
+
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d4e2d5;
+  border-radius: 10px;
+  margin: 7px 0 14px;
+  background: #fbfdfb;
+  font-size: 14px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.stop {
+  padding: 14px;
+  border-left: 3px solid #62a77d;
+  margin-left: 10px;
+  line-height: 1.5;
+}
+
+.qr {
+  font-size: 55px;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 20px;
+  color: #176b50;
+}
+
+.feature {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 15px 0;
+}
+
+.feature-icon {
+  font-size: 25px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background: white;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 2px;
+  border-top: 1px solid #ddd;
+  z-index: 10;
+}
+
+nav button {
+  background: transparent;
+  color: #176b50;
+  padding: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+nav button:hover {
+  background: #eef4ed;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 10px 100px;
+  font-size: 11px;
+  color: #718579;
+}
+
+.small {
+  font-size: 12px;
+  color: #718579;
+  line-height: 1.6;
+}
+
+.success {
+  color: #176b50;
+  line-height: 1.8;
+}
+
+@media (min-width: 700px) {
+  .hero {
+    min-height: 500px;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🚊 SAGIL TRAIL CONNECTOR</h1>
-<p>TANGKAK • JOHOR | Sustainable Tourism Transit</p>
+  <h1>🚊 SAGIL TRAIL CONNECTOR</h1>
+  <p>SAGIL, TANGKAK • JOHOR | Sustainable & Inclusive Tourism Mobility</p>
 </header>
 
 <main>
 
+<!-- HOME PAGE -->
 <section id="home" class="page active">
-<div class="hero">
-<p>WELCOME TO</p>
-<h2>TANGKAK</h2>
-<p>Discover nature, culture and greener journeys.</p>
-<button onclick="show('parking')">Explore Tangkak →</button>
-</div>
 
-<h3>Discover Tangkak</h3>
-<div class="card">⛰️ <b>Gunung Ledang</b><p>Nature and adventure tourism.</p></div>
-<div class="card">🛍️ <b>Tangkak Textile Town</b><p>Explore local textile shops.</p></div>
+  <div class="hero">
+    <p>WELCOME TO</p>
+    <h2>GUNUNG LEDANG, SAGIL</h2>
+    <p>Discover nature through sustainable and inclusive journeys.</p>
+    <button onclick="show('route')">Explore Sagil →</button>
+  </div>
+
+  <h3>Discover Sagil</h3>
+
+  <div class="card">
+    <div class="feature">
+      <div class="feature-icon">⛰️</div>
+      <div>
+        <b>Gunung Ledang</b>
+        <p>Explore nature, hiking trails and recreational activities.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="feature">
+      <div class="feature-icon">🚊</div>
+      <div>
+        <b>Sagil Trail Connector</b>
+        <p>A proposed Park & Ride system integrated with multi-passenger electric trams.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="feature">
+      <div class="feature-icon">♿</div>
+      <div>
+        <b>Inclusive Tourism</b>
+        <p>Promoting convenient mobility for elderly visitors and people with disabilities.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Explore Our Services</h3>
+
+  <div class="menu">
+    <button onclick="show('parking')">🅿️<br>Park & Ride</button>
+    <button onclick="show('ticket')">🎟️<br>Tram Tickets</button>
+    <button onclick="show('route')">🗺️<br>Proposed Route</button>
+    <button onclick="show('accessibility')">♿<br>Accessibility</button>
+  </div>
+
 </section>
 
+
+<!-- ROUTE PAGE -->
 <section id="route" class="page">
-<h2>🗺️ Proposed Trail Route</h2>
-<p>Explore selected tourism destinations in Tangkak.</p>
-<div class="card">
-<div class="stop">🅿️ <b>Tangkak Town Park & Ride Hub</b></div>
-<div class="stop">📍 Dataran Tangkak</div>
-<div class="stop">📍 Tangkak Textile Town</div>
-<div class="stop">📍 Pekan Sagil</div>
-<div class="stop">⛰️ Gunung Ledang Visitor Area</div>
-<p>↩️ Return to Tangkak Town Hub</p>
-</div>
-<p><small>*Proposed route. Subject to feasibility study.</small></p>
-<button class="full" onclick="show('ticket')">Book Tram Ticket</button>
+
+  <h2>🗺️ Proposed Sagil Trail Connector Route</h2>
+
+  <p>Explore Gunung Ledang through a proposed sustainable transport system.</p>
+
+  <div class="card">
+
+    <div class="stop">
+      🅿️ <b>Sagil Park & Ride Hub</b>
+      <p class="small">Starting point for visitors to park their vehicles.</p>
+    </div>
+
+    <div class="stop">
+      📍 <b>Sagil Main Entrance</b>
+      <p class="small">Access point to the Gunung Ledang tourism area.</p>
+    </div>
+
+    <div class="stop">
+      ℹ️ <b>Visitor Information Area</b>
+      <p class="small">Information and visitor assistance point.</p>
+    </div>
+
+    <div class="stop">
+      ⛰️ <b>Selected Recreational Areas</b>
+      <p class="small">Access to selected tourism and recreational locations.</p>
+    </div>
+
+    <p>↩️ Return to Sagil Park & Ride Hub</p>
+
+  </div>
+
+  <div class="card">
+    <b>🌱 Sustainable Transport</b>
+    <p>Multi-passenger electric trams are proposed to reduce dependence on private vehicles and minimise environmental impacts.</p>
+  </div>
+
+  <p class="small">
+    *Proposed route only. Final stops, alignment and accessibility features are subject to feasibility study.
+  </p>
+
+  <button class="full" onclick="show('ticket')">Book Electric Tram Ticket</button>
+
 </section>
 
+
+<!-- PARKING PAGE -->
 <section id="parking" class="page">
-<h2>🅿️ Park & Ride Booking</h2>
-<div class="card">
-<label>Parking Date</label>
-<input type="date" id="pdate">
-<label>Parking Duration</label>
-<select id="duration">
-<option>2 Hours</option><option>4 Hours</option>
-<option>6 Hours</option><option>8 Hours</option>
-</select>
-<label>Vehicle Type</label>
-<select id="vehicle">
-<option>Car</option><option>Motorcycle</option><option>Van</option>
-</select>
-<button class="full" onclick="park()">Confirm Parking</button>
-<p id="parkresult"></p>
-</div>
+
+  <h2>🅿️ Park & Ride Booking</h2>
+
+  <p>Park your vehicle at the proposed Sagil Park & Ride Hub before continuing your journey.</p>
+
+  <div class="card">
+
+    <label>Parking Date</label>
+    <input type="date" id="pdate">
+
+    <label>Parking Duration</label>
+    <select id="duration">
+      <option>2 Hours</option>
+      <option>4 Hours</option>
+      <option>6 Hours</option>
+      <option>8 Hours</option>
+    </select>
+
+    <label>Vehicle Type</label>
+    <select id="vehicle">
+      <option>Car</option>
+      <option>Motorcycle</option>
+      <option>Van</option>
+    </select>
+
+    <button class="full" onclick="park()">Confirm Parking</button>
+
+    <p id="parkresult"></p>
+
+  </div>
+
+  <p class="small">
+    *Demo booking only. No real parking space is reserved.
+  </p>
+
 </section>
 
+
+<!-- TICKET PAGE -->
 <section id="ticket" class="page">
-<h2>🎟️ Book Your Trail Ticket</h2>
-<div class="card">
-<label>Starting Point</label>
-<select><option>Tangkak Town Hub</option></select>
-<label>Destination</label>
-<select id="destination">
-<option>Gunung Ledang Visitor Area</option>
-<option>Dataran Tangkak</option>
-<option>Tangkak Textile Town</option>
-<option>Pekan Sagil</option>
-</select>
-<label>Travel Date</label>
-<input type="date" id="tdate">
-<label>Passengers</label>
-<select id="pax">
-<option value="1">1 Passenger</option>
-<option value="2">2 Passengers</option>
-<option value="3">3 Passengers</option>
-<option value="4">4 Passengers</option>
-<option value="5">5 Passengers</option>
-</select>
-<p>Sample fare: RM5 per passenger</p>
-<button class="full" onclick="book()">Generate QR Ticket</button>
-</div>
+
+  <h2>🎟️ Book Electric Tram Ticket</h2>
+
+  <p>Plan your journey with the proposed Sagil Trail Connector.</p>
+
+  <div class="card">
+
+    <label>Starting Point</label>
+    <select id="starting">
+      <option>Sagil Park & Ride Hub</option>
+    </select>
+
+    <label>Destination</label>
+    <select id="destination">
+      <option>Sagil Main Entrance</option>
+      <option>Gunung Ledang Visitor Information Area</option>
+      <option>Selected Recreational Areas</option>
+    </select>
+
+    <label>Travel Date</label>
+    <input type="date" id="tdate">
+
+    <label>Passengers</label>
+    <select id="pax">
+      <option value="1">1 Passenger</option>
+      <option value="2">2 Passengers</option>
+      <option value="3">3 Passengers</option>
+      <option value="4">4 Passengers</option>
+      <option value="5">5 Passengers</option>
+    </select>
+
+    <p><b>Sample Fare: RM5 per passenger</b></p>
+
+    <button class="full" onclick="book()">Generate QR Ticket</button>
+
+  </div>
+
+  <p class="small">
+    *Sample fare for project demonstration. Actual fares are subject to further planning.
+  </p>
+
 </section>
 
+
+<!-- QR PAGE -->
 <section id="qr" class="page">
-<h2>📱 My QR Ticket</h2>
-<div class="card">
-<h3 style="text-align:center">TANGKAK GO TRAM PASS</h3>
-<div class="qr">▦ ▣ ▦<br>▣ ▦ ▣<br>▦ ▣ ▦</div>
-<p id="ticketinfo" style="text-align:center">No booking yet. Please book a ticket first.</p>
-<p style="text-align:center"><small>DEMO QR - NOT VALID FOR REAL TRAVEL</small></p>
-</div>
+
+  <h2>📱 My QR Ticket</h2>
+
+  <div class="card">
+
+    <h3 style="text-align:center">
+      SAGIL TRAIL CONNECTOR PASS
+    </h3>
+
+    <div class="qr">▦ ▣ ▦<br>▣ ▦ ▣<br>▦ ▣ ▦</div>
+
+    <p id="ticketinfo" style="text-align:center">
+      No booking yet. Please book a ticket first.
+    </p>
+
+    <p style="text-align:center">
+      <small>DEMO QR - NOT VALID FOR REAL TRAVEL</small>
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- ACCESSIBILITY PAGE -->
+<section id="accessibility" class="page">
+
+  <h2>♿ Accessibility Features</h2>
+
+  <p>Promoting a more inclusive and comfortable tourism experience for all visitors.</p>
+
+  <div class="card">
+
+    <div class="feature">
+      <div class="feature-icon">♿</div>
+      <div>
+        <b>Wheelchair Accessibility</b>
+        <p>Proposed wheelchair-friendly boarding facilities and accessible pathways.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">👵</div>
+      <div>
+        <b>Priority Seating</b>
+        <p>Designated seating for elderly visitors and people who need additional assistance.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <div>
+        <b>Visitor Assistance</b>
+        <p>Proposed assistance services to support visitors during their journey.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🌿</div>
+      <div>
+        <b>Eco-friendly Mobility</b>
+        <p>Electric tram transportation to support sustainable tourism and reduce local emissions.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="small">
+    *These are proposed features and require further technical and operational assessment.
+  </p>
+
 </section>
 
 </main>
 
+
+<!-- BOTTOM NAVIGATION -->
 <nav>
-<button onclick="show('home')">⌂<br>Home</button>
-<button onclick="show('route')">⌖<br>Route</button>
-<button onclick="show('parking')">▣<br>Parking</button>
-<button onclick="show('ticket')">🎟️<br>Tickets</button>
-<button onclick="show('qr')">▦<br>My QR</button>
+  <button onclick="show('home')">⌂<br>Home</button>
+  <button onclick="show('route')">⌖<br>Route</button>
+  <button onclick="show('parking')">▣<br>Parking</button>
+  <button onclick="show('ticket')">🎟️<br>Tickets</button>
+  <button onclick="show('accessibility')">♿<br>Access</button>
+  <button onclick="show('qr')">▦<br>My QR</button>
 </nav>
 
-<footer>SAGIL TRAIL CONNECTOR | Connect Trails. Travel Green. Explore Sagil. <br>Student project prototype</footer>
+
+<footer>
+  SAGIL TRAIL CONNECTOR<br>
+  Connect Trails. Travel Green. Explore Sagil.<br><br>
+  Student Project Prototype
+</footer>
+
 
 <script>
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+
+function show(id) {
+  document.querySelectorAll('.page').forEach(function(page) {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0, 0);
 }
-function park(){
-let date=document.getElementById('pdate').value;
-if(!date){alert('Please select parking date');return;}
-document.getElementById('parkresult').innerHTML=
-'✅ Parking request saved!<br>Date: '+date+
-'<br>Duration: '+document.getElementById('duration').value+
-'<br>Vehicle: '+document.getElementById('vehicle').value+
-'<br><small>Demo only. No real parking reserved.</small>';
+
+
+function park() {
+
+  let date = document.getElementById('pdate').value;
+
+  if (!date) {
+    alert('Please select parking date');
+    return;
+  }
+
+  document.getElementById('parkresult').innerHTML =
+    '<span class="success">' +
+    '✅ Parking request saved!' +
+    '<br>Date: ' + date +
+    '<br>Duration: ' + document.getElementById('duration').value +
+    '<br>Vehicle: ' + document.getElementById('vehicle').value +
+    '<br><small>Demo only. No real parking reserved.</small>' +
+    '</span>';
+
 }
-function book(){
-let date=document.getElementById('tdate').value;
-if(!date){alert('Please select travel date');return;}
-let destination=document.getElementById('destination').value;
-let pax=document.getElementById('pax').value;
-let total=Number(pax)*5;
-document.getElementById('ticketinfo').innerHTML=
-'Destination: <b>'+destination+'</b><br>'+
-'Date: '+date+'<br>Passengers: '+pax+
-'<br>Total Fare: RM '+total.toFixed(2)+
-'<br>Booking ID: LG-'+Math.floor(Math.random()*90000+10000);
-show('qr');
+
+
+function book() {
+
+  let date = document.getElementById('tdate').value;
+
+  if (!date) {
+    alert('Please select travel date');
+    return;
+  }
+
+  let starting = document.getElementById('starting').value;
+  let destination = document.getElementById('destination').value;
+  let pax = document.getElementById('pax').value;
+
+  let total = Number(pax) * 5;
+
+  let bookingID = 'STC-' +
+    Math.floor(Math.random() * 90000 + 10000);
+
+  document.getElementById('ticketinfo').innerHTML =
+    'Starting Point: <b>' + starting + '</b><br>' +
+    'Destination: <b>' + destination + '</b><br>' +
+    'Date: ' + date + '<br>' +
+    'Passengers: ' + pax +
+    '<br>Total Fare: RM ' + total.toFixed(2) +
+    '<br>Booking ID: ' + bookingID;
+
+  show('qr');
+
 }
+
 </script>
 
 </body>
